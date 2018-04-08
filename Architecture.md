@@ -2,7 +2,7 @@ Houston is built on Kivy, a python module for creating nice GUIs.
 
 Kivy apps follow a similar structure to a webpage, with the .kv files defining the layout and style, and the .py files handling the back end control. 
 
-Houston is tab-based, with each tab's functionality put into a class such as `UARTTab` or `CMDQTab`. 
+Houston is tab-based, with each tab's functionality put into a class such as `UARTTab` or `SCHEDTab`. 
 
 ## Top
 The top object is a box layout, and essentially spans the entire window. In the .kv file, you will see that the tabs are instantiated within the top class as well. Additionally, the top object spawns several tasks that do the following things:
@@ -29,12 +29,13 @@ For example, we could immediately send two commands from Houston with satellite 
 
 This flexibility allows us to test the satellite's scheduler, and still allows us to execute sequences of immediate (or scheduled) commands with real delays between them, as we would between communication passes. 
 
-The Kivy clock module is used to schedule commands using the `SatTest()` method. 
+The Kivy clock module is used to schedule commands using the `SatTest.uplink()` method. 
 
 ## SatTest Class
 This class manages the test. It contains several things:
 * Methods to convert between utc (time.time time) and satellite epoch time, used for scheduling
 * Several lists that keep track of acknowledged and new commands
+* A method to uplink commands that sends the command and allows us to keep track of its timeout
 
 ### Command Stages
 There are 4 command stages represented as lists of command dicts. 
