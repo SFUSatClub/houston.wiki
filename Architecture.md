@@ -13,6 +13,13 @@ The top object is a box layout, and essentially spans the entire window. In the 
 ## Sending Data
 Data is placed in a queue called `serial_TxQ` to send to the satellite. It is sent out in the `do_serial()` function, which is run in a separate task from the main logic. Commands to send out are consumed from the queue almost instantly. This allows us to send out commands from multiple sources, such as the command entry box in the UART tab, or scheduled by Kivy to simulate a mission. 
 
+## Commands
+Commands are represented as dicts with the following fields:
+* the command to send
+* the epoch to send
+* relative flag (whether the epoch is absolute or relative to the time the schedule is uplinked). 
+* 
+
 ## Command Schedule 
 The command scheduling tab allows missions to be created and uplinked to the satellite. 
 
@@ -22,5 +29,14 @@ For example, we could immediately send two commands from Houston with satellite 
 
 This flexibility allows us to test the satellite's scheduler, and still allows us to execute sequences of immediate (or scheduled) commands with real delays between them, as we would between communication passes. 
 
- 
+The Kivy clock module is used to schedule commands using the `SatTest()` method. 
 
+## SatTest Class
+This class manages the test. It contains several things:
+* Methods to convert between utc (time.time time) and satellite epoch time, used for scheduling
+* Several lists that keep track of acknowledged and new commands
+
+### Command Stages
+There are 4 command stages represented as lists of command dicts. 
+
+ 
