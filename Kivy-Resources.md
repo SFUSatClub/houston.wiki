@@ -10,6 +10,11 @@ You should give all these a quick read while looking at the code for the first t
 - [Connect Kivy to Python](https://stackoverflow.com/questions/42145686/issue-with-accessing-kivy-widgets-from-python-attributeerror-nonetype-object)
 - [Widget Tree](https://kivy.org/docs/guide/widgets.html)
 
+## Intro Videos
+
+- [Python + Kivy](https://www.youtube.com/watch?v=ZmteLworB4E)
+- [Detailed Intro](https://www.youtube.com/watch?v=3GBNMBhm6UU)
+
 
 ## Specific Resources
 
