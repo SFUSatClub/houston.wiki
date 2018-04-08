@@ -39,5 +39,6 @@ This class manages the test. It contains several things:
 
 ### Command Stages
 There are 4 command stages represented as lists of command dicts. 
+![command state flowchart](https://github.com/SFUSatClub/houston/blob/master/docs/cmd_states.png)
 
  
