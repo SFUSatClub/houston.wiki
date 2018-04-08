@@ -2,7 +2,7 @@ Houston is built on Kivy, a python module for creating nice GUIs.
 
 Kivy apps follow a similar structure to a webpage, with the .kv files defining the layout and style, and the .py files handling the back end control. 
 
-Houston is tab-based, with each tab's functionality put into a class such as `UARTTab` or `SCHEDTab`. 
+Houston is tab-based, with each tab's functionality put into a class such as `UARTTab` or `SCHEDTab`. Each tab's class is in its own python file. 
 
 ## Top
 The top object is a box layout, and essentially spans the entire window. In the .kv file, you will see that the tabs are instantiated within the top class as well. Additionally, the top object spawns several tasks that do the following things:
@@ -18,7 +18,7 @@ Commands are represented as dicts with the following fields:
 * the command to send
 * the epoch to send
 * relative flag (whether the epoch is absolute or relative to the time the schedule is uplinked). 
-* 
+
 
 ## Command Schedule 
 The command scheduling tab allows missions to be created and uplinked to the satellite. 
